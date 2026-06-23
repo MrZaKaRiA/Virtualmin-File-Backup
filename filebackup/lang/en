@@ -1,0 +1,195 @@
+index_title=File Backup
+index_return=File Backup
+index_return_main=Webmin index
+
+dash_sites=Web-roots
+dash_sets=Backup sets
+dash_zip=zip available
+dash_free=Free space
+dash_dest=Backups are stored in $1
+dash_nozip=The "zip" command is not installed on this host. Install it (e.g. "apt-get install zip" / "yum install zip") to enable file backups.
+
+nav_backup=Back up now
+nav_browse=Browse backups
+nav_restore=Restore
+nav_remotes=Cloud remotes
+nav_schedule=Schedules
+
+quick_heading=Quick backup
+quick_nosites=No public_html web-roots were discovered. Check the discovery settings in this module's Configuration, or add paths there manually.
+quick_remote=Also upload to:
+quick_noremote=Do not upload
+quick_button=Back up selected now
+
+site_domain=Domain / sub-domain
+site_type=Type
+site_path=public_html path
+site_size=Size on disk
+site_dom=Domain
+site_sub=Sub-domain
+
+detect_heading=Discovered web-roots
+detect_hint=Each public_html below is archived into its own .zip named after the domain or sub-domain.
+detect_count=$1 domain(s) and $2 sub-domain(s) found.
+detect_none=No public_html web-roots were discovered on this host. You can add scan patterns or explicit paths in this module's Configuration.
+detect_rclone=rclone (cloud upload) available:
+
+recent_heading=Recent backups
+recent_none=No backups have been taken yet.
+recent_set=Backup set
+recent_files=Files
+recent_size=Size
+recent_when=When
+recent_all=Show all backups
+
+backup_title=Back up web-roots
+backup_what=Web-roots to back up
+backup_what_hint=Tick each domain or sub-domain to include. Each becomes its own .zip named after the domain.
+backup_opts=Options
+backup_run=Back up now
+backup_result=Backup result
+
+opt_dir=Destination directory
+opt_level=Zip compression level
+opt_level_hint=(0 = store, 9 = best)
+opt_retain_count=Keep at most
+opt_sets=backup set(s)
+opt_retain_days=Also delete sets older than
+opt_days=day(s)
+opt_encrypt=Encrypt at rest (GnuPG)?
+opt_passphrase=Passphrase:
+opt_remote=Upload to cloud remote(s)
+opt_remote_add=No remotes configured - add one
+opt_remote_mode=Upload mode
+opt_mode_copy=Copy (never deletes on the remote)
+opt_mode_sync=Sync (mirror; may delete on the remote)
+
+rem_title=Cloud remotes
+rem_norclone=rclone is not installed on this host. Install rclone to enable cloud uploads (it provides S3, Dropbox and Google Drive support).
+rem_existing=Configured remotes
+rem_none=No cloud remotes are configured.
+rem_detected=Detected remotes
+rem_detected_hint=These remotes are already configured in this server's rclone. Click Import to copy one into this module (its keys/tokens come along automatically).
+rem_import=Import
+rem_already=already imported
+msg_remote_imported=Remote imported from the system rclone configuration
+rem_name=Name
+rem_type=Type
+rem_default=Default
+rem_makedefault=Make default
+rem_test=Test
+rem_delete=Delete
+rem_confirm_delete=Delete this remote? Backups already uploaded are not affected.
+rem_test_of=Test of remote $1
+rem_test_ok=Remote reachable.
+rem_test_fail=Remote test failed.
+rem_add_s3=Add Amazon S3 / S3-compatible remote
+rem_provider=Provider
+rem_access=Access key ID
+rem_secret=Secret access key
+rem_region=Region
+rem_endpoint=Endpoint
+rem_endpoint_hint=Only for non-AWS providers (MinIO, Wasabi, etc.). Leave blank for AWS.
+rem_add_button=Add remote
+rem_add_token=Add Dropbox / Google Drive remote
+rem_kind=Service
+rem_token=OAuth token (JSON)
+rem_token_hint=On a machine with a browser run: rclone authorize "dropbox" (or "drive"), then paste the JSON token it prints here.
+rem_drive_root=Root folder ID
+rem_drive_root_hint=Google Drive only - optional ID of the folder to upload into.
+rem_add_raw=Advanced: paste a remote definition
+rem_raw=Configuration
+rem_raw_hint=One "key = value" per line, exactly as it would appear in rclone.conf (must include a type line).
+
+browse_title=Browse backups
+browse_file=File
+browse_size=Size
+browse_sha=SHA-256
+browse_actions=Actions
+browse_ok=verified
+browse_bad=MISMATCH
+browse_download=Download
+browse_restore=Restore
+browse_verify=Verify checksums
+browse_back=Back to all sets
+browse_upload=Upload this set to a remote
+browse_upload_button=Upload
+browse_delete=Delete this set
+browse_delete_sel=Delete selected sets
+browse_confirm_delete=Permanently delete backup set $1?
+browse_confirm_delete_n=Permanently delete $1 selected backup set(s)?
+
+restore_title=Restore files
+restore_nounzip=The "unzip" command is not installed on this host. Install it to enable restores.
+restore_warning=Restoring extracts an archive over a live web-root. Files with the same name are overwritten. Make sure you have selected the correct archive and target.
+restore_heading=Restore
+restore_file=Backup archive
+restore_file_hint=Absolute path to a .zip (or .zip.gpg) file inside the backup directory.
+restore_target=Target web-root
+restore_target_hint=Only discovered public_html web-roots can be restored into.
+restore_clean=Empty the web-root first?
+restore_clean_hint=Yes deletes the current contents of the target before extracting (a clean restore). No extracts over the top, overwriting same-named files.
+restore_passphrase=Passphrase
+restore_passphrase_hint=Only needed for encrypted (.zip.gpg) backups.
+restore_button=Restore
+restore_confirm=Restore files into web-root "$1"? Existing files may be overwritten.
+
+sched_title=Scheduled backups
+sched_nocron=The Webmin Cron module is not available, so scheduling cannot be used.
+sched_existing=Existing schedules
+sched_none=No schedules have been defined yet.
+sched_id=Name
+sched_id_hint=A short name - letters, digits, dot, dash and underscore.
+sched_sites=Web-roots
+sched_scope=Back up all web-roots?
+sched_scope_hint=Yes backs up every web-root that exists when the schedule runs (new domains are included automatically). No backs up only the web-roots ticked below.
+sched_all=All web-roots
+sched_when=Schedule
+sched_dest=Destination
+sched_runnow=Run now
+sched_edit=Edit
+sched_delete=Delete
+sched_confirm_delete=Delete this schedule and its cron entry?
+sched_add=Add a schedule
+sched_add_button=Add schedule
+sched_save=Save schedule
+sched_edit_of=Edit schedule $1
+sched_pass_keep=Leave blank to keep the stored passphrase.
+
+confirm_cancel=Cancel
+yes=Yes
+no=No
+select_all=Select all
+select_invert=Invert selection
+
+msg_remote_saved=Cloud remote saved
+msg_remote_deleted=Cloud remote deleted
+msg_default_set=Default remote updated
+msg_uploaded=Upload complete
+msg_restored=Restore complete
+msg_set_deleted=Backup set(s) deleted
+msg_sched_saved=Schedule saved
+msg_sched_deleted=Schedule deleted
+
+err_actionfailed=Failed to perform the requested action
+err_post=This action must be submitted as a POST request
+err_noperm=You are not permitted to perform this action
+err_noselection=Nothing was selected
+err_unknown=Unknown action
+err_badid=Invalid name - use letters, digits, dot, dash and underscore only
+err_badname=Invalid or unknown remote name
+err_badpath=Invalid file path
+err_badtarget=Invalid or unrecognised target web-root
+err_nofile=File not found
+err_outside=The backup file must be inside the configured backup directory
+err_nopass=A passphrase is required when encryption is enabled
+err_s3creds=An access key ID and secret access key are required
+err_notoken=An OAuth token is required
+err_rawtype=The configuration must include a "type" line
+
+acl_view=Can view status, discovered web-roots and backups?
+acl_backup=Can run backups?
+acl_restore=Can restore backups (overwrites files)?
+acl_remotes=Can manage cloud remotes (which hold cloud credentials)?
+acl_schedule=Can create and manage scheduled backups?
+acl_delete=Can delete backup files and sets?

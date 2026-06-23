@@ -1,0 +1,2 @@
+desc=File Backup
+longdesc=Automatically discover every public_html web-root across hosting accounts, domains and sub-domains (Virtualmin / cPanel / Plesk layouts) and back each one up to its own .zip named after the domain, with SHA-256 checksums, retention, optional GnuPG encryption, cloud upload (S3 / Dropbox / Google Drive via rclone) and scheduled jobs.

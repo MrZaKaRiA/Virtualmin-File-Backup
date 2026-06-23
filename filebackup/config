@@ -1,0 +1,17 @@
+backup_dir=/var/backups/files
+retain_count=14
+retain_days=30
+zip_level=6
+scan_roots=
+extra_paths=
+exclude_patterns=
+follow_symlinks=0
+use_virtualmin=1
+checksum=1
+encrypt=0
+default_remote=
+remote_mode=copy
+remote_base=file-backups
+confirm_destructive=1
+free_space_mb=512
+log_lines=200

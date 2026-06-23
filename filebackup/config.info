@@ -1,0 +1,23 @@
+Backup destination,11
+backup_dir=Default backup directory,0
+free_space_mb=Abort a backup if free space falls below (MB),3,512
+Retention,11
+retain_count=Keep at most this many backup sets per destination (0 = unlimited),3,14
+retain_days=Also delete backup sets older than this many days (0 = disabled),3,30
+Discovery,11
+scan_roots=Glob patterns to search for web-roots (space separated; blank = sensible defaults),0
+extra_paths=Extra public_html paths to always include (space separated absolute paths),0
+use_virtualmin=Use "virtualmin list-domains" to resolve exact domain names when available?,1,1-Yes,0-No
+Archive options,11
+zip_level=Zip compression level (0 = store, 9 = best),3,6
+exclude_patterns=Exclude patterns passed to zip -x (space separated; e.g. */cache/* */wp-content/cache/*),0
+follow_symlinks=Follow symbolic links when archiving (off = store the link itself)?,1,1-Yes,0-No
+checksum=Write SHA-256 checksums for every archive?,1,1-Yes,0-No
+encrypt=Encrypt archives at rest with GnuPG (passphrase set per job)?,1,1-Yes,0-No
+Cloud upload,11
+default_remote=Default rclone remote for uploads (blank = none),0
+remote_mode=Upload mode,1,copy-Copy (never deletes on remote),sync-Sync (mirror, may delete on remote)
+remote_base=Base folder/path on the remote,0
+Behaviour,11
+confirm_destructive=Confirm before destructive actions (restore / delete)?,1,1-Yes,0-No
+log_lines=Default number of log lines to show,3,200
